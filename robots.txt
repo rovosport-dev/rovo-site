@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://rovossports.com/sitemap.xml
