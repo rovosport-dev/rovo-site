@@ -1,14 +1,75 @@
 [build]
-  publish = "."
+publish = "."
+
+# One site only: every other domain 301-redirects to https://rovossports.com (path preserved).
+[[redirects]]
+from = "https://rovos.llc/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "http://rovos.llc/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "https://www.rovos.llc/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "http://www.rovos.llc/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "https://rovosport.com/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "http://rovosport.com/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "https://www.rovosport.com/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "http://www.rovosport.com/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "https://cheery-pastelito-8ccae1.netlify.app/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "http://cheery-pastelito-8ccae1.netlify.app/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
 
 [[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    X-Frame-Options = "SAMEORIGIN"
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+X-Frame-Options = "SAMEORIGIN"
 
 [[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
+for = "/assets/*"
+[headers.values]
+Cache-Control = "public, max-age=604800"
