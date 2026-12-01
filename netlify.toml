@@ -51,6 +51,30 @@ status = 301
 force = true
 
 [[redirects]]
+from = "https://rovos.tech/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "http://rovos.tech/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "https://www.rovos.tech/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "http://www.rovos.tech/*"
+to = "https://rovossports.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
 from = "https://cheery-pastelito-8ccae1.netlify.app/*"
 to = "https://rovossports.com/:splat"
 status = 301
