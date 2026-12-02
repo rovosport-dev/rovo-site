@@ -27,7 +27,14 @@
   doc.addEventListener("click", function (e) {
     var t = e.target;
     if (!t.closest) return;
-    if (t.closest("[data-open-join]")) { e.preventDefault(); openModal(); }
+    if (t.closest("[data-open-join]")) {
+      e.preventDefault();
+      if (modal) { openModal(); }
+      else { // pages without the pop-up (the newsletter page): jump to the page form
+        var pf = doc.querySelector("form.js-signup");
+        if (pf) { pf.scrollIntoView({ behavior: "smooth", block: "center" }); var fi = pf.querySelector("input[name=firstName]"); if (fi) setTimeout(function () { fi.focus({ preventScroll: true }); }, 350); }
+      }
+    }
     else if (t.closest("[data-close-join]")) { e.preventDefault(); closeModal(); }
   });
   doc.addEventListener("keydown", function (e) {
@@ -80,6 +87,7 @@
       fd.append("lastName", last);
       fd.append("email", email);
       fd.append("source", location.hostname + location.pathname + (location.search || ""));
+      fd.append("heardFrom", form.elements.heardFrom ? clean(form.elements.heardFrom.value) : "");
 
       var label = btn.textContent;
       btn.disabled = true; btn.textContent = "Joining...";
@@ -87,7 +95,7 @@
         if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { method: "newsletter" });
         showDone();
       }).catch(function () {
-        if (status) status.textContent = "Something went wrong. Please try again, or email rovosport@gmail.com and we'll add you.";
+        if (status) status.textContent = "Something went wrong. Please try again, or email support@rovos.llc and we'll add you.";
       }).then(function () { btn.disabled = false; btn.textContent = label; });
     });
   });
