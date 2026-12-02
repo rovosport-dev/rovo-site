@@ -22,7 +22,7 @@ Google Sheet you control, no third-party service in between.
 7. Open `config.js` in this folder and paste that URL as the value of `sheetEndpoint`.
 
 That's it. Submissions will automatically create two tabs in your sheet —
-**Newsletter Signups** (Name, Email, Phone) and **Product Requests**
+**Newsletter Signups** (Name, Email, Phone, Heard From) and **Product Requests**
 (Name, Email, Product Request) — and append a new row every time someone submits.
 
 ## Publishing the site

@@ -30,7 +30,7 @@ function doPost(e) {
     if (type === "product_request") {
       sheet.appendRow(["Timestamp", "Name", "Email", "Product Request"]);
     } else {
-      sheet.appendRow(["Timestamp", "Name", "Email", "Phone"]);
+      sheet.appendRow(["Timestamp", "Name", "Email", "Phone", "Heard From"]);
     }
     sheet.setFrozenRows(1);
   }
@@ -38,10 +38,36 @@ function doPost(e) {
   if (type === "product_request") {
     sheet.appendRow([new Date(), params.name || "", params.email || "", params.message || ""]);
   } else {
-    sheet.appendRow([new Date(), params.name || "", params.email || "", params.phone || ""]);
+    // Optional "How did you hear about us?" answer. Only known choices are saved.
+    var HEARD_FROM = ["Instagram", "Google search", "AI assistant (ChatGPT, etc.)", "Friend or teammate", "Coach", "Other"];
+    var heard = HEARD_FROM.indexOf(params.heardFrom) !== -1 ? params.heardFrom : "";
+    var col = ensureColumn(sheet, "Heard From"); // adds the column to an existing sheet if it is missing
+    var row = [];
+    for (var i = 0; i < sheet.getLastColumn(); i++) row.push("");
+    row[0] = new Date();
+    row[1] = params.name || "";
+    row[2] = params.email || "";
+    row[3] = params.phone || "";
+    row[col] = heard;
+    sheet.appendRow(row);
   }
 
   return ContentService
     .createTextOutput(JSON.stringify({ result: "success" }))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * Returns the zero-based column index of `header` in row 1, adding the header
+ * at the end if it is not there yet.
+ */
+function ensureColumn(sheet, header) {
+  var lastCol = Math.max(sheet.getLastColumn(), 1);
+  var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  var idx = headers.indexOf(header);
+  if (idx === -1) {
+    idx = headers[lastCol - 1] === "" ? lastCol - 1 : lastCol;
+    sheet.getRange(1, idx + 1).setValue(header);
+  }
+  return idx;
 }

@@ -97,3 +97,14 @@ X-Frame-Options = "SAMEORIGIN"
 for = "/assets/*"
 [headers.values]
 Cache-Control = "public, max-age=604800"
+
+# Draft templates: reachable by URL but never indexed.
+[[headers]]
+for = "/draft/*"
+[headers.values]
+X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+for = "/faq/*"
+[headers.values]
+X-Robots-Tag = "noindex, nofollow"
